@@ -1,0 +1,61 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+    env_file:
+      - .env
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    environment:
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD}
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../src
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    environment:
+      - SA_PASSWORD=${SA_PASSWORD}
+      - DB_HOST=sqlserver
+      - DB_NAME=DB42
+      - DB_USER=sa
+      - PORT=3000
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    restart: unless-stopped
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    env_file:
+      - .env
+    restart: unless-stopped
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${SA_PASSWORD}
+      - MSSQL_PID=Developer
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+      - ./init-db.sql:/init/init-db.sql:ro
+      - ./init-db.sh:/init/init-db.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -No -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      retries: 10
+      start_period: 30s
+      timeout: 5s
+    command: >
+      bash -c "/opt/mssql/bin/sqlservr &
+               bash /init/init-db.sh &&
+               wait"
+
+volumes:
+  sqlserver-data:

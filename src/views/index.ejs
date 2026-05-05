@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+<div class="mb-4">
+  <h1 class="page-title"><i class="bi bi-shield-fill-check text-primary me-2"></i>DB42 Admin</h1>
+  <p class="text-muted">Criminal records management system</p>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-4">
+    <a href="/offences" class="text-decoration-none">
+      <div class="stat-card card p-3 d-flex flex-row align-items-center gap-3">
+        <div class="stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-file-earmark-text"></i></div>
+        <div><div class="fw-semibold">Offences</div><div class="text-muted small">Offence definitions</div></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <a href="/persons" class="text-decoration-none">
+      <div class="stat-card card p-3 d-flex flex-row align-items-center gap-3">
+        <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-person"></i></div>
+        <div><div class="fw-semibold">Persons</div><div class="text-muted small">Persons of interest</div></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <a href="/vehicles" class="text-decoration-none">
+      <div class="stat-card card p-3 d-flex flex-row align-items-center gap-3">
+        <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-car-front"></i></div>
+        <div><div class="fw-semibold">Vehicles</div><div class="text-muted small">Registered vehicles</div></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <a href="/vehicle-ownerships" class="text-decoration-none">
+      <div class="stat-card card p-3 d-flex flex-row align-items-center gap-3">
+        <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-key"></i></div>
+        <div><div class="fw-semibold">Ownership</div><div class="text-muted small">Vehicle ownership history</div></div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <a href="/vehicle-offences" class="text-decoration-none">
+      <div class="stat-card card p-3 d-flex flex-row align-items-center gap-3">
+        <div class="stat-icon bg-orange bg-opacity-10" style="background:#fff3e0;color:#e65100;"><i class="bi bi-exclamation-triangle"></i></div>
+        <div><div class="fw-semibold">Vehicle Offences</div><div class="text-muted small">Vehicles linked to incidents</div></div>
+      </div>
+    </a>
+  </div>
+</div>
+<%- include('partials/footer') %>
+

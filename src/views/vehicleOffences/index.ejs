@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h1 class="page-title mb-0"><i class="bi bi-exclamation-triangle me-2" style="color:#e65100"></i>Vehicle Offences</h1>
+  <a href="/vehicle-offences/new" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Incident</a>
+</div>
+<div class="card">
+  <div class="card-header bg-white py-3">
+    <form method="GET" action="/vehicle-offences" class="d-flex gap-2">
+      <div class="input-group search-bar">
+        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+        <input type="search" name="q" class="form-control border-start-0" placeholder="Search by reg, offence, location..." value="<%= q || '' %>" />
+      </div>
+      <button type="submit" class="btn btn-outline-primary">Search</button>
+      <% if (q) { %><a href="/vehicle-offences" class="btn btn-outline-secondary">Clear</a><% } %>
+    </form>
+  </div>
+  <div class="card-body p-0">
+    <% if (vehicleOffences.length === 0) { %>
+      <div class="empty-state"><i class="bi bi-exclamation-triangle"></i>No incidents found.</div>
+    <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>Vehicle</th><th>Offence</th><th>Incident Date</th><th>Location</th><th>Role</th><th>Reported By</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% vehicleOffences.forEach(i => { %>
+          <tr>
+            <td><span class="badge bg-dark badge-pill font-monospace"><%= i.Registration %></span></td>
+            <td class="fw-semibold"><%= i.OffenceTitle %></td>
+            <td><%= new Date(i.IncidentDate).toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'}) %></td>
+            <td class="text-muted small"><%= i.Location || '—' %></td>
+            <td>
+              <% const roleColor = {Used:'danger', Stolen:'warning', Abandoned:'secondary', Suspected:'info'}[i.Role] || 'secondary'; %>
+              <span class="badge bg-<%= roleColor %> bg-opacity-15 text-<%= roleColor %> badge-pill"><%= i.Role || '—' %></span>
+            </td>
+            <td class="text-muted small"><%= i.ReportedBy || '—' %></td>
+            <td class="text-end pe-3">
+              <a href="/vehicle-offences/<%= i.VehicleOffenceId %>/edit" class="btn btn-action btn-outline-primary me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+              <form method="POST" action="/vehicle-offences/<%= i.VehicleOffenceId %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Delete this incident?')">
+                <button class="btn btn-action btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+  <div class="card-footer bg-white text-muted small"><%= vehicleOffences.length %> record(s)</div>
+</div>
+<%- include('../partials/footer') %>

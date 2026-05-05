@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h1 class="page-title mb-0"><i class="bi bi-person text-primary me-2"></i>Persons</h1>
+  <a href="/persons/new" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Person</a>
+</div>
+<div class="card">
+  <div class="card-header bg-white py-3">
+    <form method="GET" action="/persons" class="d-flex gap-2">
+      <div class="input-group search-bar">
+        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+        <input type="search" name="q" class="form-control border-start-0" placeholder="Search by name, ID, email..." value="<%= q || '' %>" />
+      </div>
+      <button type="submit" class="btn btn-outline-primary">Search</button>
+      <% if (q) { %><a href="/persons" class="btn btn-outline-secondary">Clear</a><% } %>
+    </form>
+  </div>
+  <div class="card-body p-0">
+    <% if (persons.length === 0) { %>
+      <div class="empty-state"><i class="bi bi-person"></i>No persons found.</div>
+    <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>Name</th><th>DOB</th><th>Gender</th><th>National ID</th><th>Email</th><th>Phone</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% persons.forEach(p => { %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle bg-primary bg-opacity-15 text-primary d-flex align-items-center justify-content-center fw-bold" style="width:34px;height:34px;font-size:.85rem;">
+                  <%= p.FirstName[0] %><%= p.LastName[0] %>
+                </div>
+                <span class="fw-semibold"><%= p.FirstName %> <%= p.LastName %></span>
+              </div>
+            </td>
+            <td><%= p.DateOfBirth ? new Date(p.DateOfBirth).toLocaleDateString('en-GB') : '—' %></td>
+            <td><%= p.Gender || '—' %></td>
+            <td><code><%= p.NationalIdNo || '—' %></code></td>
+            <td><%= p.Email || '—' %></td>
+            <td><%= p.Phone || '—' %></td>
+            <td class="text-end pe-3">
+              <a href="/persons/<%= p.PersonId %>/edit" class="btn btn-action btn-outline-primary me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+              <form method="POST" action="/persons/<%= p.PersonId %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Delete this person?')">
+                <button class="btn btn-action btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+  <div class="card-footer bg-white text-muted small"><%= persons.length %> record(s)</div>
+</div>
+<%- include('../partials/footer') %>

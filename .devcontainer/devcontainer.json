@@ -1,0 +1,22 @@
+{
+  "name": "SQL Server 2025",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "forwardPorts": [3000, 1433],
+  "portsAttributes": {
+    "3000": {
+      "label": "DB42 Web",
+      "onAutoForward": "openBrowser"
+    },
+    "1433": {
+      "label": "SQL Server",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "echo 'Dev container ready. SQL Server available at localhost:1433'",
+  "remoteUser": "vscode"
+}

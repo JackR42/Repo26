@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h1 class="page-title mb-0"><i class="bi bi-file-earmark-text text-danger me-2"></i>Offences</h1>
+  <a href="/offences/new" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>New Offence</a>
+</div>
+<div class="card">
+  <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
+    <div class="search-bar w-100">
+      <form method="GET" action="/offences" class="d-flex gap-2">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+          <input type="search" name="q" class="form-control border-start-0" placeholder="Search by code, title, category..." value="<%= q || '' %>" />
+        </div>
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+        <% if (q) { %><a href="/offences" class="btn btn-outline-secondary">Clear</a><% } %>
+      </form>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <% if (offences.length === 0) { %>
+      <div class="empty-state"><i class="bi bi-file-earmark-text"></i>No offences found.</div>
+    <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Code</th><th>Title</th><th>Category</th><th>Severity</th><th>Max Sentence</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% offences.forEach(o => { %>
+          <tr>
+            <td><span class="badge bg-secondary badge-pill"><%= o.Code %></span></td>
+            <td class="fw-semibold"><%= o.Title %></td>
+            <td><%= o.Category || '—' %></td>
+            <td>
+              <% const sc = {Indictable:'danger', Summary:'warning', 'Either-way':'info'}[o.Severity] || 'secondary'; %>
+              <span class="badge bg-<%= sc %> bg-opacity-15 text-<%= sc %> badge-pill"><%= o.Severity || '—' %></span>
+            </td>
+            <td><%= o.MaxSentence || '—' %></td>
+            <td>
+              <% if (o.IsActive) { %>
+                <span class="badge bg-success bg-opacity-15 text-success badge-pill"><i class="bi bi-check-circle me-1"></i>Active</span>
+              <% } else { %>
+                <span class="badge bg-secondary bg-opacity-15 text-secondary badge-pill">Inactive</span>
+              <% } %>
+            </td>
+            <td class="text-end pe-3">
+              <a href="/offences/<%= o.OffenceId %>/edit" class="btn btn-action btn-outline-primary me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+              <form method="POST" action="/offences/<%= o.OffenceId %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Delete this offence?')">
+                <button class="btn btn-action btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+  <div class="card-footer bg-white text-muted small"><%= offences.length %> record(s)</div>
+</div>
+<%- include('../partials/footer') %>

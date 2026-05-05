@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<div class="d-flex align-items-center mb-4 gap-3">
+  <a href="/vehicle-offences" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
+  <h1 class="page-title mb-0"><%= vehicleOffence.VehicleOffenceId ? 'Edit Incident' : 'New Incident' %></h1>
+</div>
+<div class="card" style="max-width:720px">
+  <div class="card-body p-4">
+    <form method="POST" action="<%= action %>">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Vehicle <span class="text-danger">*</span></label>
+          <select name="VehicleId" class="form-select" required>
+            <option value="">— Select vehicle —</option>
+            <% vehicles.forEach(v => { %>
+              <option value="<%= v.VehicleId %>" <%= vehicleOffence.VehicleId == v.VehicleId ? 'selected' : '' %>><%= v.Registration %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Offence <span class="text-danger">*</span></label>
+          <select name="OffenceId" class="form-select" required>
+            <option value="">— Select offence —</option>
+            <% offences.forEach(o => { %>
+              <option value="<%= o.OffenceId %>" <%= vehicleOffence.OffenceId == o.OffenceId ? 'selected' : '' %>><%= o.Title %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Incident Date <span class="text-danger">*</span></label>
+          <input type="datetime-local" name="IncidentDate" class="form-control" value="<%= vehicleOffence.IncidentDate ? new Date(vehicleOffence.IncidentDate).toISOString().slice(0,16) : '' %>" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Role</label>
+          <select name="Role" class="form-select">
+            <option value="">— Select —</option>
+            <% ['Used','Stolen','Abandoned','Suspected'].forEach(r => { %>
+              <option value="<%= r %>" <%= vehicleOffence.Role === r ? 'selected' : '' %>><%= r %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Location</label>
+          <input type="text" name="Location" class="form-control" value="<%= vehicleOffence.Location || '' %>" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Reported By</label>
+          <input type="text" name="ReportedBy" class="form-control" value="<%= vehicleOffence.ReportedBy || '' %>" />
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Notes</label>
+          <textarea name="Notes" class="form-control" rows="3"><%= vehicleOffence.Notes || '' %></textarea>
+        </div>
+        <div class="col-12 d-flex gap-2 pt-2">
+          <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save</button>
+          <a href="/vehicle-offences" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+<div class="d-flex align-items-center mb-4 gap-3">
+  <a href="/offences" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
+  <h1 class="page-title mb-0"><%= offence.OffenceId ? 'Edit Offence' : 'New Offence' %></h1>
+</div>
+<div class="card" style="max-width:720px">
+  <div class="card-body p-4">
+    <form method="POST" action="<%= action %>">
+      <input type="hidden" name="_method" value="<%= method === 'POST' ? '' : 'PUT' %>" />
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Code <span class="text-danger">*</span></label>
+          <input type="text" name="Code" class="form-control" value="<%= offence.Code || '' %>" required />
+        </div>
+        <div class="col-md-8">
+          <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+          <input type="text" name="Title" class="form-control" value="<%= offence.Title || '' %>" required />
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea name="Description" class="form-control" rows="3"><%= offence.Description || '' %></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Category</label>
+          <input type="text" name="Category" class="form-control" value="<%= offence.Category || '' %>" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Severity</label>
+          <select name="Severity" class="form-select">
+            <option value="">— Select —</option>
+            <% ['Summary','Indictable','Either-way'].forEach(s => { %>
+              <option value="<%= s %>" <%= offence.Severity === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Max Sentence</label>
+          <input type="text" name="MaxSentence" class="form-control" value="<%= offence.MaxSentence || '' %>" />
+        </div>
+        <div class="col-12">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" name="IsActive" id="IsActive" value="1" <%= (offence.IsActive === undefined || offence.IsActive) ? 'checked' : '' %> />
+            <label class="form-check-label fw-semibold" for="IsActive">Active</label>
+          </div>
+        </div>
+        <div class="col-12 d-flex gap-2 pt-2">
+          <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save</button>
+          <a href="/offences" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

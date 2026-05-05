@@ -1,0 +1,7 @@
+<form method="GET" action="<%= action %>" class="d-flex mb-3">
+  <input type="search" name="q" class="form-control me-2" placeholder="Search..." value="<%= q || '' %>" />
+  <button type="submit" class="btn btn-outline-secondary">Search</button>
+  <% if (q) { %>
+    <a href="<%= action %>" class="btn btn-outline-danger ms-2">Clear</a>
+  <% } %>
+</form>

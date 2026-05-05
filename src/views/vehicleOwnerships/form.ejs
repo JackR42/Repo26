@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+<div class="d-flex align-items-center mb-4 gap-3">
+  <a href="/vehicle-ownerships" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
+  <h1 class="page-title mb-0"><%= ownership.OwnershipId ? 'Edit Ownership' : 'New Ownership' %></h1>
+</div>
+<div class="card" style="max-width:600px">
+  <div class="card-body p-4">
+    <form method="POST" action="<%= action %>">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label fw-semibold">Person <span class="text-danger">*</span></label>
+          <select name="PersonId" class="form-select" required>
+            <option value="">— Select person —</option>
+            <% persons.forEach(p => { %>
+              <option value="<%= p.PersonId %>" <%= ownership.PersonId == p.PersonId ? 'selected' : '' %>><%= p.Name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Vehicle <span class="text-danger">*</span></label>
+          <select name="VehicleId" class="form-select" required>
+            <option value="">— Select vehicle —</option>
+            <% vehicles.forEach(v => { %>
+              <option value="<%= v.VehicleId %>" <%= ownership.VehicleId == v.VehicleId ? 'selected' : '' %>><%= v.Registration %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Owned From <span class="text-danger">*</span></label>
+          <input type="date" name="OwnedFrom" class="form-control" value="<%= ownership.OwnedFrom ? new Date(ownership.OwnedFrom).toISOString().split('T')[0] : '' %>" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Owned To <span class="text-muted fw-normal">(leave blank if current)</span></label>
+          <input type="date" name="OwnedTo" class="form-control" value="<%= ownership.OwnedTo ? new Date(ownership.OwnedTo).toISOString().split('T')[0] : '' %>" />
+        </div>
+        <div class="col-12">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" name="IsPrimary" id="IsPrimary" value="1" <%= (ownership.IsPrimary === undefined || ownership.IsPrimary) ? 'checked' : '' %> />
+            <label class="form-check-label fw-semibold" for="IsPrimary">Primary keeper</label>
+          </div>
+        </div>
+        <div class="col-12 d-flex gap-2 pt-2">
+          <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save</button>
+          <a href="/vehicle-ownerships" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

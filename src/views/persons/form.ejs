@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<div class="d-flex align-items-center mb-4 gap-3">
+  <a href="/persons" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
+  <h1 class="page-title mb-0"><%= person.PersonId ? 'Edit Person' : 'New Person' %></h1>
+</div>
+<div class="card" style="max-width:720px">
+  <div class="card-body p-4">
+    <form method="POST" action="<%= action %>">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">First Name <span class="text-danger">*</span></label>
+          <input type="text" name="FirstName" class="form-control" value="<%= person.FirstName || '' %>" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Last Name <span class="text-danger">*</span></label>
+          <input type="text" name="LastName" class="form-control" value="<%= person.LastName || '' %>" required />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Date of Birth</label>
+          <input type="date" name="DateOfBirth" class="form-control" value="<%= person.DateOfBirth ? new Date(person.DateOfBirth).toISOString().split('T')[0] : '' %>" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Gender</label>
+          <select name="Gender" class="form-select">
+            <option value="">— Select —</option>
+            <% ['Male','Female','Non-binary','Other'].forEach(g => { %>
+              <option value="<%= g %>" <%= person.Gender === g ? 'selected' : '' %>><%= g %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">National ID No.</label>
+          <input type="text" name="NationalIdNo" class="form-control" value="<%= person.NationalIdNo || '' %>" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Email</label>
+          <input type="email" name="Email" class="form-control" value="<%= person.Email || '' %>" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Phone</label>
+          <input type="text" name="Phone" class="form-control" value="<%= person.Phone || '' %>" />
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold">Address</label>
+          <textarea name="Address" class="form-control" rows="2"><%= person.Address || '' %></textarea>
+        </div>
+        <div class="col-12 d-flex gap-2 pt-2">
+          <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save</button>
+          <a href="/persons" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>
