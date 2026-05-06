@@ -28,7 +28,7 @@ function delay(ms) {
 
 async function getPool() {
   if (!config.password) {
-    throw new Error('Missing SA_PASSWORD. Set it in src/.env or .devcontainer/.env.');
+    throw new Error('Missing SA_PASSWORD. Set it in environment or .devcontainer/.env.');
   }
 
   if (pool && pool.connected) {

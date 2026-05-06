@@ -27,7 +27,7 @@
         </div>
         <div class="col-md-6">
           <label class="form-label fw-semibold">Incident Date <span class="text-danger">*</span></label>
-          <input type="datetime-local" name="IncidentDate" class="form-control" value="<%= vehicleOffence.IncidentDate ? new Date(vehicleOffence.IncidentDate).toISOString().slice(0,16) : '' %>" required />
+          <input type="datetime-local" name="IncidentDate" class="form-control" value="<%= vehicleOffence.IncidentDate ? (() => { const d = new Date(vehicleOffence.IncidentDate); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); })() : '' %>" required />
         </div>
         <div class="col-md-6">
           <label class="form-label fw-semibold">Role</label>

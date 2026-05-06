@@ -17,7 +17,7 @@
         </div>
         <div class="col-md-4">
           <label class="form-label fw-semibold">Date of Birth</label>
-          <input type="date" name="DateOfBirth" class="form-control" value="<%= person.DateOfBirth ? new Date(person.DateOfBirth).toISOString().split('T')[0] : '' %>" />
+          <input type="date" name="DateOfBirth" class="form-control" value="<%= person.DateOfBirth ? (() => { const d = new Date(person.DateOfBirth); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })() : '' %>" />
         </div>
         <div class="col-md-4">
           <label class="form-label fw-semibold">Gender</label>
