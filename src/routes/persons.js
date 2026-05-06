@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getPool, sql } = require('../db');
+const { parseDateInput } = require('../validation');
 
 router.get('/', async (req, res) => {
   const q = (req.query.q || '').trim();
@@ -25,11 +26,12 @@ router.get('/:id/edit', async (req, res) => {
 
 router.post('/', async (req, res) => {
   const { FirstName, LastName, DateOfBirth, Gender, NationalIdNo, Email, Phone, Address } = req.body;
+  const safeDateOfBirth = parseDateInput(DateOfBirth, 'Date of Birth');
   const pool = await getPool();
   await pool.request()
     .input('FirstName', sql.NVarChar, FirstName)
     .input('LastName', sql.NVarChar, LastName)
-    .input('DateOfBirth', sql.Date, DateOfBirth || null)
+    .input('DateOfBirth', sql.Date, safeDateOfBirth)
     .input('Gender', sql.NVarChar, Gender || null)
     .input('NationalIdNo', sql.NVarChar, NationalIdNo || null)
     .input('Email', sql.NVarChar, Email || null)
@@ -41,12 +43,13 @@ router.post('/', async (req, res) => {
 
 router.put('/:id', async (req, res) => {
   const { FirstName, LastName, DateOfBirth, Gender, NationalIdNo, Email, Phone, Address } = req.body;
+  const safeDateOfBirth = parseDateInput(DateOfBirth, 'Date of Birth');
   const pool = await getPool();
   await pool.request()
     .input('id', sql.Int, req.params.id)
     .input('FirstName', sql.NVarChar, FirstName)
     .input('LastName', sql.NVarChar, LastName)
-    .input('DateOfBirth', sql.Date, DateOfBirth || null)
+    .input('DateOfBirth', sql.Date, safeDateOfBirth)
     .input('Gender', sql.NVarChar, Gender || null)
     .input('NationalIdNo', sql.NVarChar, NationalIdNo || null)
     .input('Email', sql.NVarChar, Email || null)

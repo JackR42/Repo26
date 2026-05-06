@@ -19,13 +19,13 @@ services:
     env_file:
       - .env
     ports:
-      - "3000:3000"
+      - "3333:3333"
     environment:
       - SA_PASSWORD=${SA_PASSWORD}
       - DB_HOST=sqlserver
       - DB_NAME=DB42
       - DB_USER=sa
-      - PORT=3000
+      - PORT=3333
     depends_on:
       sqlserver:
         condition: service_healthy

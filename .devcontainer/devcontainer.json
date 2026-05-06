@@ -2,13 +2,16 @@
   "name": "SQL Server 2025",
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
+  "runServices": ["app", "sqlserver", "web"],
+  "shutdownAction": "stopCompose",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "features": {
     "ghcr.io/devcontainers/features/azure-cli:1": {}
+    , "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "forwardPorts": [3000, 1433],
+  "forwardPorts": [3333, 1433],
   "portsAttributes": {
-    "3000": {
+    "3333": {
       "label": "DB42 Web",
       "onAutoForward": "openBrowser"
     },
@@ -18,5 +21,13 @@
     }
   },
   "postCreateCommand": "echo 'Dev container ready. SQL Server available at localhost:1433'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "ms-mssql.mssql"
+      ]
+    }
+  },
   "remoteUser": "vscode"
 }

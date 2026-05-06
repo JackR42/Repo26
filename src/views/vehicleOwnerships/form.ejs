@@ -1,4 +1,5 @@
 <%- include('../partials/header') %>
+<%- include('../partials/dateHelpers') %>
 <div class="d-flex align-items-center mb-4 gap-3">
   <a href="/vehicle-ownerships" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
   <h1 class="page-title mb-0"><%= ownership.OwnershipId ? 'Edit Ownership' : 'New Ownership' %></h1>
@@ -27,11 +28,11 @@
         </div>
         <div class="col-md-6">
           <label class="form-label fw-semibold">Owned From <span class="text-danger">*</span></label>
-          <input type="date" name="OwnedFrom" class="form-control" value="<%= ownership.OwnedFrom ? (() => { const d = new Date(ownership.OwnedFrom); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })() : '' %>" required />
+          <input type="date" name="OwnedFrom" class="form-control" value="<%= formatDateInput(ownership.OwnedFrom) %>" required />
         </div>
         <div class="col-md-6">
           <label class="form-label fw-semibold">Owned To <span class="text-muted fw-normal">(leave blank if current)</span></label>
-          <input type="date" name="OwnedTo" class="form-control" value="<%= ownership.OwnedTo ? (() => { const d = new Date(ownership.OwnedTo); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })() : '' %>" />
+          <input type="date" name="OwnedTo" class="form-control" value="<%= formatDateInput(ownership.OwnedTo) %>" />
         </div>
         <div class="col-12">
           <div class="form-check form-switch">

@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getPool, sql } = require('../db');
+const { parseDateTimeLocalInput } = require('../validation');
 
 router.get('/', async (req, res) => {
   const q = (req.query.q || '').trim();
@@ -37,11 +38,12 @@ router.get('/:id/edit', async (req, res) => {
 
 router.post('/', async (req, res) => {
   const { VehicleId, OffenceId, IncidentDate, Location, Role, Notes, ReportedBy } = req.body;
+  const safeIncidentDate = parseDateTimeLocalInput(IncidentDate, 'Incident Date', true);
   const pool = await getPool();
   await pool.request()
     .input('VehicleId', sql.Int, VehicleId)
     .input('OffenceId', sql.Int, OffenceId)
-    .input('IncidentDate', sql.DateTime2, IncidentDate)
+    .input('IncidentDate', sql.DateTime2, safeIncidentDate)
     .input('Location', sql.NVarChar, Location || null)
     .input('Role', sql.NVarChar, Role || null)
     .input('Notes', sql.NVarChar, Notes || null)
@@ -52,12 +54,13 @@ router.post('/', async (req, res) => {
 
 router.put('/:id', async (req, res) => {
   const { VehicleId, OffenceId, IncidentDate, Location, Role, Notes, ReportedBy } = req.body;
+  const safeIncidentDate = parseDateTimeLocalInput(IncidentDate, 'Incident Date', true);
   const pool = await getPool();
   await pool.request()
     .input('id', sql.Int, req.params.id)
     .input('VehicleId', sql.Int, VehicleId)
     .input('OffenceId', sql.Int, OffenceId)
-    .input('IncidentDate', sql.DateTime2, IncidentDate)
+    .input('IncidentDate', sql.DateTime2, safeIncidentDate)
     .input('Location', sql.NVarChar, Location || null)
     .input('Role', sql.NVarChar, Role || null)
     .input('Notes', sql.NVarChar, Notes || null)

@@ -18,7 +18,7 @@ Start SQL Server + web app (local Node process):
 docker compose -f .devcontainer/docker-compose.yml up -d sqlserver
 cd src
 npm install
-DB_HOST=localhost DB_PORT=1433 PORT=3000 node app.js
+DB_HOST=localhost DB_PORT=1433 PORT=3333 node app.js
 ```
 
 Start full stack in Docker:
@@ -63,7 +63,7 @@ docker compose -f .devcontainer/docker-compose.yml up -d sqlserver
 3. Reopen in container using **Dev Containers: Reopen in Container**.
 
 Use the commands in **Quick Commands** above to start and stop services.
-Open [http://localhost:3000](http://localhost:3000) after startup.
+Open [http://localhost:3333](http://localhost:3333) after startup.
 
 ## Database Initialization
 
@@ -101,7 +101,7 @@ Search is available on every list page via the `?q=` query parameter.
 
 | Port | Service |
 |---|---|
-| `3000` | Web application |
+| `3333` | Web application |
 | `1433` | SQL Server |
 
 ## Troubleshooting
@@ -113,7 +113,7 @@ Search is available on every list page via the `?q=` query parameter.
 - If SQL connection fails locally, run the app with explicit DB host/port:
    ```bash
    cd src
-   DB_HOST=localhost DB_PORT=1433 node app.js
+   DB_HOST=localhost DB_PORT=1433 PORT=3333 node app.js
    ```
 - The app reads `SA_PASSWORD` from environment, and falls back to [.devcontainer/.env](.devcontainer/.env) when available.
 

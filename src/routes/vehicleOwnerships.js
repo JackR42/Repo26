@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getPool, sql } = require('../db');
+const { parseDateInput } = require('../validation');
 
 router.get('/', async (req, res) => {
   const q = (req.query.q || '').trim();
@@ -37,12 +38,14 @@ router.get('/:id/edit', async (req, res) => {
 
 router.post('/', async (req, res) => {
   const { PersonId, VehicleId, OwnedFrom, OwnedTo, IsPrimary } = req.body;
+  const safeOwnedFrom = parseDateInput(OwnedFrom, 'Owned From', true);
+  const safeOwnedTo = parseDateInput(OwnedTo, 'Owned To');
   const pool = await getPool();
   await pool.request()
     .input('PersonId', sql.Int, PersonId)
     .input('VehicleId', sql.Int, VehicleId)
-    .input('OwnedFrom', sql.Date, OwnedFrom)
-    .input('OwnedTo', sql.Date, OwnedTo || null)
+    .input('OwnedFrom', sql.Date, safeOwnedFrom)
+    .input('OwnedTo', sql.Date, safeOwnedTo)
     .input('IsPrimary', sql.Bit, IsPrimary ? 1 : 0)
     .query('INSERT INTO VehicleOwnership (PersonId, VehicleId, OwnedFrom, OwnedTo, IsPrimary) VALUES (@PersonId, @VehicleId, @OwnedFrom, @OwnedTo, @IsPrimary)');
   res.redirect('/vehicle-ownerships');
@@ -50,13 +53,15 @@ router.post('/', async (req, res) => {
 
 router.put('/:id', async (req, res) => {
   const { PersonId, VehicleId, OwnedFrom, OwnedTo, IsPrimary } = req.body;
+  const safeOwnedFrom = parseDateInput(OwnedFrom, 'Owned From', true);
+  const safeOwnedTo = parseDateInput(OwnedTo, 'Owned To');
   const pool = await getPool();
   await pool.request()
     .input('id', sql.Int, req.params.id)
     .input('PersonId', sql.Int, PersonId)
     .input('VehicleId', sql.Int, VehicleId)
-    .input('OwnedFrom', sql.Date, OwnedFrom)
-    .input('OwnedTo', sql.Date, OwnedTo || null)
+    .input('OwnedFrom', sql.Date, safeOwnedFrom)
+    .input('OwnedTo', sql.Date, safeOwnedTo)
     .input('IsPrimary', sql.Bit, IsPrimary ? 1 : 0)
     .query('UPDATE VehicleOwnership SET PersonId=@PersonId, VehicleId=@VehicleId, OwnedFrom=@OwnedFrom, OwnedTo=@OwnedTo, IsPrimary=@IsPrimary WHERE OwnershipId=@id');
   res.redirect('/vehicle-ownerships');

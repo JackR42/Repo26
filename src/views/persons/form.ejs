@@ -1,4 +1,5 @@
 <%- include('../partials/header') %>
+<%- include('../partials/dateHelpers') %>
 <div class="d-flex align-items-center mb-4 gap-3">
   <a href="/persons" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i></a>
   <h1 class="page-title mb-0"><%= person.PersonId ? 'Edit Person' : 'New Person' %></h1>
@@ -17,7 +18,7 @@
         </div>
         <div class="col-md-4">
           <label class="form-label fw-semibold">Date of Birth</label>
-          <input type="date" name="DateOfBirth" class="form-control" value="<%= person.DateOfBirth ? (() => { const d = new Date(person.DateOfBirth); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })() : '' %>" />
+          <input type="date" name="DateOfBirth" class="form-control" value="<%= formatDateInput(person.DateOfBirth) %>" />
         </div>
         <div class="col-md-4">
           <label class="form-label fw-semibold">Gender</label>

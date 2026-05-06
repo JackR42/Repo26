@@ -1,0 +1,21 @@
+<%
+function toDate(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function toLocalIso(date) {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString();
+}
+
+function formatDateInput(value) {
+  const date = toDate(value);
+  return date ? toLocalIso(date).slice(0, 10) : '';
+}
+
+function formatDateTimeLocalInput(value) {
+  const date = toDate(value);
+  return date ? toLocalIso(date).slice(0, 16) : '';
+}
+%>
